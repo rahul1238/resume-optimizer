@@ -243,6 +243,7 @@ async def propose_bullet_optimization(
         request.group_index,
         request.target_count,
         request.mode,
+        request.section_items,
     )
     return BulletOptimizationResponse(**asdict(proposal), can_apply=proposal.can_apply)
 

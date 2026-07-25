@@ -5,6 +5,7 @@ from pydantic import BaseModel, Field
 
 class BulletOptimizationRequest(BaseModel):
     section_id: str = Field(min_length=1, max_length=80)
+    section_items: list[str] = Field(min_length=1, max_length=100)
     group_index: int = Field(ge=0, le=50)
     target_count: int = Field(ge=1, le=12)
     mode: Literal["prioritize", "consolidate", "expand", "rewrite"]

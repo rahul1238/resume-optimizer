@@ -450,6 +450,7 @@ export async function proposeBulletOptimization(
   analysisId: string,
   request: {
     section_id: string;
+    section_items: string[];
     group_index: number;
     target_count: number;
     mode: "prioritize" | "consolidate" | "expand" | "rewrite";

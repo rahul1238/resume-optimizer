@@ -309,6 +309,47 @@ def test_skill_detection_accepts_source_backed_architecture_phrase() -> None:
     )
 
 
+def test_proposal_uses_current_unsaved_section_boundaries(monkeypatch) -> None:
+    configure(
+        monkeypatch,
+        BulletOptimizationResult(
+            bullets=[
+                OptimizedBullet(
+                    text="Implemented secure authentication with JWT.",
+                    source_indices=[0],
+                )
+            ],
+            rationale="Prioritizes the strongest project evidence.",
+        ),
+    )
+    current_items = [
+        "SeekSphere",
+        "- Built a search API.",
+        "flixDB",
+        "- Implemented secure authentication with JWT.",
+        "- Added PostgreSQL persistence.",
+        "Expensia",
+        "- Automated expense ingestion.",
+    ]
+
+    proposal = BulletOptimizationService.propose(
+        "user-id",
+        "analysis-id",
+        "section-experience",
+        1,
+        1,
+        "prioritize",
+        current_items,
+    )
+
+    assert proposal.entry_label == "flixDB"
+    assert proposal.item_indices == [3, 4]
+    assert proposal.original_bullets == [
+        "- Implemented secure authentication with JWT.",
+        "- Added PostgreSQL persistence.",
+    ]
+
+
 def test_groups_do_not_mix_bullets_between_entries() -> None:
     section = tailored_result().structured_resume.sections[0]
 

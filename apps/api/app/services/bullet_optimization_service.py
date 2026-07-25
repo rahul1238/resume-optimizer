@@ -67,6 +67,7 @@ class BulletOptimizationService:
         group_index: int,
         target_count: int,
         mode: Literal["prioritize", "consolidate", "expand", "rewrite"],
+        section_items: list[str] | None = None,
     ) -> BulletOptimizationProposal:
         improvement = ImprovementService.get(owner_uid, analysis_id)
         result = ImprovementService.result(improvement)
@@ -83,7 +84,9 @@ class BulletOptimizationService:
             raise BulletOptimizationError(
                 "Choose an experience or project bullet group."
             )
-        groups = cls.groups(section.items)
+        groups = cls.groups(
+            section_items if section_items is not None else section.items
+        )
         if group_index < 0 or group_index >= len(groups):
             raise BulletOptimizationError("The selected bullet group no longer exists.")
         entry_label, item_indices, source_bullets = groups[group_index]

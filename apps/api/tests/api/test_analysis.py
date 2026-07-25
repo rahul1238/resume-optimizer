@@ -258,6 +258,12 @@ def test_bullet_optimization_returns_reviewable_proposal(
         "/api/v1/analyses/analysis-id/improvements/bullets",
         json={
             "section_id": "section-experience",
+            "section_items": [
+                "Backend Engineer | Example Tech",
+                "- Built APIs.",
+                "- Added tests.",
+                "- Shipped faster.",
+            ],
             "group_index": 0,
             "target_count": 2,
             "mode": "consolidate",

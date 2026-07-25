@@ -828,6 +828,7 @@ export default function ResumeAnalysisPanel({ resumeId }: Props) {
 
   const handleBulletProposal = async (
     sectionId: string,
+    sectionItems: string[],
     group: BulletGroup,
   ) => {
     if (!analysis) return;
@@ -841,6 +842,7 @@ export default function ResumeAnalysisPanel({ resumeId }: Props) {
     try {
       const proposal = await proposeBulletOptimization(analysis.analysis_id, {
         section_id: sectionId,
+        section_items: sectionItems,
         group_index: group.groupIndex,
         target_count: setting.targetCount,
         mode: setting.mode,
@@ -858,6 +860,26 @@ export default function ResumeAnalysisPanel({ resumeId }: Props) {
 
   const applyBulletProposal = () => {
     if (!bulletProposal?.can_apply) return;
+    const currentSection = improvement?.result.structured_resume?.sections.find(
+      (section) => section.section_id === bulletProposal.section_id,
+    );
+    const sourceIsCurrent = Boolean(
+      currentSection
+      && bulletProposal.item_indices.length === bulletProposal.original_bullets.length
+      && bulletProposal.item_indices.every(
+        (itemIndex, index) => (
+          currentSection.items[itemIndex] === bulletProposal.original_bullets[index]
+        ),
+      ),
+    );
+    if (!sourceIsCurrent) {
+      setError(
+        "This project changed after the proposal was generated. Create a fresh proposal before applying it.",
+      );
+      setBulletProposal(null);
+      setConfirmedSkillIntegrations(new Set());
+      return;
+    }
     setImprovementSaved(false);
     setImprovement((current) => {
       const document = current?.result.structured_resume;
@@ -1377,7 +1399,11 @@ export default function ResumeAnalysisPanel({ resumeId }: Props) {
                                 <button
                                   type="button"
                                   className="btn btn-ghost btn-sm"
-                                  onClick={() => handleBulletProposal(section.section_id, group)}
+                                  onClick={() => handleBulletProposal(
+                                    section.section_id,
+                                    section.items,
+                                    group,
+                                  )}
                                   disabled={bulletLoadingKey !== null
                                     || (
                                       setting.mode !== "rewrite"
