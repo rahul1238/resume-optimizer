@@ -56,7 +56,7 @@ The backend follows route, service, repository, parser, and provider boundaries.
 |   |-- api                 # FastAPI backend, services, repositories, and tests
 |   `-- web                 # Next.js frontend
 |-- docs/deployment         # Environment and deployment guides
-|-- dev/env                 # Local environment templates; real values are ignored
+|-- dev/env/resume-optimizer # Local environment files and tracked templates
 |-- scripts                 # Deployment automation and tests
 |-- Jenkinsfile             # CI/CD pipeline
 |-- firebase.json           # Static web-hosting configuration
@@ -87,10 +87,11 @@ cd apps/api
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -e ".[dev]"
-cp ../../dev/env/api.env.example .env
+cp ../../dev/env/resume-optimizer/api.env.example ../../dev/env/resume-optimizer/api.env
+ln -s ../../dev/env/resume-optimizer/api.env .env
 ```
 
-Fill in the Firebase, R2, Gemini, and CORS values in `apps/api/.env`. For a central local copy, keep the filled file at `dev/env/api.env` and copy it to `apps/api/.env` when setting up a clone. Use a local Firebase service-account path or the JSON environment value; never commit credentials.
+Fill in the Firebase, R2, Gemini, and CORS values in `dev/env/resume-optimizer/api.env`. The app's `.env` is a local symlink to that file. Use a local Firebase service-account path or the JSON environment value; never commit credentials.
 
 Start the API from `apps/api`:
 
@@ -108,17 +109,18 @@ Useful endpoints:
 ```bash
 cd apps/web
 npm ci
-cp ../../dev/env/web.env.local.example .env.local
+cp ../../dev/env/resume-optimizer/web.env.local.example ../../dev/env/resume-optimizer/web.env.local
+ln -s ../../dev/env/resume-optimizer/web.env.local .env.local
 npm run dev
 ```
 
 Add the Firebase web-app configuration and set `NEXT_PUBLIC_API_BASE_URL=http://localhost:8000`. Open `http://localhost:3000`.
 
-Keep a central local copy at `dev/env/web.env.local` if desired. Both filled files in `dev/env` are ignored by Git. Back them up in a secure location before deleting this checkout; GitHub will contain only the templates. A service-account JSON file stored outside this repository needs its own backup. To restore from a fresh clone, copy the backed-up files to `dev/env/`, then run:
+Both filled files in `dev/env/resume-optimizer/` are ignored by Git. Back them up in a secure location before deleting this checkout; GitHub will contain only the templates. A service-account JSON file stored outside this repository needs its own backup. To restore from a fresh clone, copy the backed-up files to `dev/env/resume-optimizer/`, then run:
 
 ```bash
-cp dev/env/api.env apps/api/.env
-cp dev/env/web.env.local apps/web/.env.local
+ln -s ../../dev/env/resume-optimizer/api.env apps/api/.env
+ln -s ../../dev/env/resume-optimizer/web.env.local apps/web/.env.local
 ```
 
 Install dependencies as above and start each app. The `output/` directory contains project demo and publishing artifacts; generated caches and `tmp/` files are excluded from Git.

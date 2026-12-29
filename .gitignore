@@ -10,6 +10,6 @@ __pycache__/
 .ruff_cache/
 .firebase/
 .DS_Store
-dev/env/*.env
-dev/env/*.env.local
+dev/env/*/*.env
+dev/env/*/*.env.local
 tmp/
