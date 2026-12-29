@@ -88,10 +88,10 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -e ".[dev]"
 cp ../../dev/env/resume-optimizer/api.env.example ../../dev/env/resume-optimizer/api.env
-ln -s ../../dev/env/resume-optimizer/api.env .env
+cp ../../dev/env/resume-optimizer/api.env .env
 ```
 
-Fill in the Firebase, R2, Gemini, and CORS values in `dev/env/resume-optimizer/api.env`. The app's `.env` is a local symlink to that file. Use a local Firebase service-account path or the JSON environment value; never commit credentials.
+Fill in the Firebase, R2, Gemini, and CORS values in `dev/env/resume-optimizer/api.env`, then copy it to `apps/api/.env` again. Use a local Firebase service-account path or the JSON environment value; never commit credentials.
 
 Start the API from `apps/api`:
 
@@ -110,17 +110,17 @@ Useful endpoints:
 cd apps/web
 npm ci
 cp ../../dev/env/resume-optimizer/web.env.local.example ../../dev/env/resume-optimizer/web.env.local
-ln -s ../../dev/env/resume-optimizer/web.env.local .env.local
+cp ../../dev/env/resume-optimizer/web.env.local .env.local
 npm run dev
 ```
 
-Add the Firebase web-app configuration and set `NEXT_PUBLIC_API_BASE_URL=http://localhost:8000`. Open `http://localhost:3000`.
+Add the Firebase web-app configuration to `dev/env/resume-optimizer/web.env.local` and set `NEXT_PUBLIC_API_BASE_URL=http://localhost:8000`. Copy it to `apps/web/.env.local` again, then open `http://localhost:3000`.
 
 Both filled files in `dev/env/resume-optimizer/` are ignored by Git. Back them up in a secure location before deleting this checkout; GitHub will contain only the templates. A service-account JSON file stored outside this repository needs its own backup. To restore from a fresh clone, copy the backed-up files to `dev/env/resume-optimizer/`, then run:
 
 ```bash
-ln -s ../../dev/env/resume-optimizer/api.env apps/api/.env
-ln -s ../../dev/env/resume-optimizer/web.env.local apps/web/.env.local
+cp dev/env/resume-optimizer/api.env apps/api/.env
+cp dev/env/resume-optimizer/web.env.local apps/web/.env.local
 ```
 
 Install dependencies as above and start each app. The `output/` directory contains project demo and publishing artifacts; generated caches and `tmp/` files are excluded from Git.

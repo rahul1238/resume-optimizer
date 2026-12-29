@@ -9,7 +9,7 @@ See the [root README](../../README.md) for the complete product overview, archit
 ```bash
 npm ci
 cp ../../dev/env/resume-optimizer/web.env.local.example ../../dev/env/resume-optimizer/web.env.local
-ln -s ../../dev/env/resume-optimizer/web.env.local .env.local
+cp ../../dev/env/resume-optimizer/web.env.local .env.local
 npm run dev
 ```
 
