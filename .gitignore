@@ -9,3 +9,7 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 .firebase/
+.DS_Store
+dev/env/*.env
+dev/env/*.env.local
+tmp/
