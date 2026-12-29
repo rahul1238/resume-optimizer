@@ -1,0 +1,19 @@
+A tailored resume still needs to tell the same true story.
+
+Different job descriptions ask for different evidence. Manually choosing the right projects, rewriting bullets, and keeping every version consistent gets repetitive quickly.
+
+I built an AI-powered Resume Optimizer to make that workflow easier to review.
+
+Upload a PDF or DOCX master resume, add a job description, and Google Gemini analyzes the match and generates a tailored draft. You can inspect proposed changes, review supporting evidence, edit the result, and export a formatted PDF while keeping the master resume separate.
+
+Under the hood: Python, FastAPI, Pydantic, Next.js, and TypeScript, with Firebase Authentication, Firestore, and Cloudflare R2. Gemini sits behind a provider interface, with structured responses and fallback models. PDF export uses LaTeX and Tectonic.
+
+The most interesting engineering work was protecting context: keeping employment entries separate, checking rewritten bullets against source details, and surfacing unsupported skills for clarification.
+
+My biggest learning: a useful LLM application needs validation, failure handling, and a clear review workflow around the model. Prompts alone don’t establish trust.
+
+I’d love feedback from developers building GenAI systems and from recruiters or hiring managers reviewing resumes. Which change would make this workflow more useful to you?
+
+GitHub: https://github.com/rahul1238/resume-optimizer
+
+#GenAI #Python #BackendEngineering #BuildInPublic

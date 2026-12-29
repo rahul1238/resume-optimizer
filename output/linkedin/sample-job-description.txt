@@ -1,0 +1,19 @@
+Backend Engineer - Python & GenAI
+Example Cloud (fictional demo company)
+
+Build Python APIs that turn unstructured documents into reliable, reviewable workflows.
+
+Required:
+- Python and FastAPI for REST API development.
+- Pydantic validation and PostgreSQL data modeling.
+- Experience integrating LLM APIs and handling structured JSON output.
+- Automated testing with pytest, Docker, error handling, timeouts, and logging.
+- Communicate technical tradeoffs and review AI-generated output critically.
+
+Preferred:
+- Google Gemini integration and PDF text extraction.
+- Redis caching and API integration tests.
+- Production Kubernetes deployment experience.
+
+Prioritize relevant backend and LLM work. Frontend experience is useful supporting context.
+This job description is fictional and prepared for a product demonstration.

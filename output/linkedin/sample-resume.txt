@@ -1,0 +1,29 @@
+Alex Morgan
+Backend Engineer | alex.morgan@example.com
+Fictional demo profile
+
+SUMMARY
+Backend engineer building Python APIs and practical LLM applications. Experience with FastAPI, PostgreSQL, Redis, automated tests, and containerized services.
+
+SKILLS
+Python, FastAPI, Pydantic, PostgreSQL, Redis, SQL, REST APIs, Docker, Git, pytest, Google Gemini, TypeScript, React
+
+EXPERIENCE
+Backend Engineer | Example Systems (fictional) | Jan 2023 - Present
+- Built FastAPI endpoints for document ingestion with Pydantic request validation and PostgreSQL persistence.
+- Added Redis caching to repeated catalog queries and wrote pytest coverage for cache expiry and invalid inputs.
+- Integrated Google Gemini to extract structured fields from support requests, validating responses before storage.
+- Containerized API services with Docker and added health checks, structured logs, and timeouts.
+Software Engineer | Sample Labs (fictional) | Jul 2021 - Dec 2022
+- Built Python REST endpoints and SQL queries for an internal reporting tool.
+- Implemented a React dashboard for reviewing submitted records and wrote API integration tests.
+
+PROJECTS
+Document Triage API
+- Built a Python service that extracts text from PDF documents and uses Gemini to classify requests into structured JSON.
+- Added response validation and retry handling for temporary provider errors; exposed results through FastAPI.
+Issue Tracker
+- Built a React and TypeScript interface backed by a Python REST API and PostgreSQL.
+
+EDUCATION
+B.Tech in Computer Science | Example Institute (fictional) | 2017 - 2021
